@@ -1,0 +1,16 @@
+{
+  "name": "uno-meja",
+  "version": "1.0.0",
+  "description": "Game UNO multiplayer berbasis web dengan WebSocket dan dukungan Cloudflare Tunnel",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "online": "node scripts/start-online.js",
+    "tunnel": "cloudflared tunnel --url http://127.0.0.1:3000 --no-autoupdate --protocol http2",
+    "test": "node --test tests/unoEngine.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

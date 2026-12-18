@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNO MEJA: Multiplayer Kartu Online</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="#main-content" class="brand-mark" id="brand-home-link">UNO MEJA</a>
+        <span class="conn-badge" id="conn-badge" data-state="connecting" aria-live="polite">
+          <span class="conn-dot" aria-hidden="true"></span>
+          <span id="conn-text">Menyambung...</span>
+        </span>
+      </div>
+
+      <nav class="header-nav" aria-label="Kontrol utama">
+        <button type="button" class="btn btn-secondary btn-compact hidden" id="copy-tunnel-btn">
+          Salin Link Tunnel
+        </button>
+        <button type="button" class="btn btn-secondary btn-compact" id="rules-btn">
+          Aturan Main
+        </button>
+        <button type="button" class="btn btn-secondary btn-compact" id="sound-toggle-btn" aria-pressed="true">
+          Suara: Aktif
+        </button>
+        <button type="button" class="btn btn-secondary btn-compact" id="theme-toggle-btn" aria-pressed="false">
+          Tema: Terang
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <div class="banner-alert hidden" id="global-alert" role="alert">
+      <span id="global-alert-text"></span>
+      <button type="button" class="btn btn-secondary btn-compact" id="global-alert-close" aria-label="Tutup pesan">
+        Tutup
+      </button>
+    </div>
+
+    <section id="view-home" class="home-layout" aria-labelledby="home-heading">
+      <div class="home-primary">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <h1 id="home-heading" class="hero-title">Main UNO bareng teman lewat satu link.</h1>
+            <p class="hero-lead">
+              Buat meja, bagikan kode atau link tunnel, lalu main 2 sampai 8 orang langsung dari browser tanpa instal aplikasi.
+            </p>
+          </div>
+
+          <div class="hero-card-fan" aria-hidden="true">
+            <div class="uno-card hero-card-left" data-color="red">
+              <div class="card-face">
+                <span class="card-corner card-corner-top"><span>●</span><span>7</span></span>
+                <span class="card-oval"><span class="card-center-num">7</span></span>
+                <span class="card-corner card-corner-bottom"><span>●</span><span>7</span></span>
+              </div>
+            </div>
+            <div class="uno-card hero-card-mid" data-color="wild">
+              <div class="card-face">
+                <span class="card-corner card-corner-top"><span>✦</span><span>+4</span></span>
+                <span class="card-oval">
+                  <svg class="card-svg-art" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+                    <rect x="8" y="20" width="18" height="26" rx="3" fill="#D41920" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(-14 17 33)"/>
+                    <rect x="19" y="14" width="18" height="26" rx="3" fill="#0A58CA" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(-4 28 27)"/>
+                    <rect x="30" y="16" width="18" height="26" rx="3" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(6 39 29)"/>
+                    <rect x="38" y="22" width="18" height="26" rx="3" fill="#F6B800" stroke="#121210" stroke-width="2.5" transform="rotate(15 47 35)"/>
+                  </svg>
+                </span>
+                <span class="card-corner card-corner-bottom"><span>✦</span><span>+4</span></span>
+              </div>
+            </div>
+            <div class="uno-card hero-card-right" data-color="blue">
+              <div class="card-face">
+                <span class="card-corner card-corner-top"><span>◆</span><span>⇄</span></span>
+                <span class="card-oval">
+                  <svg class="card-svg-art" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">
+                    <path d="M18 26h22l-6-6 4-4 13 13-13 13-4-4 6-6H18z" fill="currentColor"/>
+                    <path d="M46 38H24l6 6-4 4-13-13 13-13 4 4-6 6h22z" fill="currentColor" opacity="0.9"/>
+                  </svg>
+                </span>
+                <span class="card-corner card-corner-bottom"><span>◆</span><span>⇄</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="identity-field">
+          <label for="player-name-input" class="field-label">Nama Panggilan</label>
+          <input
+            type="text"
+            id="player-name-input"
+            class="text-input"
+            maxlength="18"
+            autocomplete="nickname"
+            placeholder="Contoh: Riko"
+          >
+          <p class="field-hint" id="name-error" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="home-actions-grid">
+          <form id="create-room-form" class="action-panel" novalidate>
+            <h2 class="panel-heading">Buat Meja Baru</h2>
+            <p class="panel-desc">Atur aturan meja lalu undang teman dengan link atau kode 6 karakter.</p>
+
+            <div class="toggle-row">
+              <label for="create-public-toggle" class="checkbox-label">
+                <input type="checkbox" id="create-public-toggle" checked>
+                <span>Tampilkan di Daftar Meja Publik</span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <label for="create-stack-toggle" class="checkbox-label">
+                <input type="checkbox" id="create-stack-toggle">
+                <span>Izinkan tumpuk kartu +2 / +4</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="create-room-btn">
+              Buat Meja Sekarang
+            </button>
+          </form>
+
+          <form id="join-room-form" class="action-panel" novalidate>
+            <h2 class="panel-heading">Masuk Pakai Kode</h2>
+            <p class="panel-desc">Sudah dapat kode meja dari teman? Masukkan 6 karakter di bawah ini.</p>
+
+            <div class="field-group">
+              <label for="room-code-input" class="field-label">Kode Meja (6 karakter)</label>
+              <input
+                type="text"
+                id="room-code-input"
+                class="text-input code-input"
+                maxlength="6"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Contoh: K7P4MX"
+              >
+            </div>
+
+            <button type="submit" class="btn btn-dark btn-full" id="join-room-btn">
+              Masuk ke Meja
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <aside class="home-directory" aria-labelledby="public-rooms-heading">
+        <div class="directory-head">
+          <h2 id="public-rooms-heading" class="panel-heading">Meja Publik Aktif</h2>
+          <button type="button" class="btn btn-secondary btn-compact" id="refresh-rooms-btn">
+            Muat Ulang
+          </button>
+        </div>
+
+        <div id="rooms-loading" class="state-box">
+          <p class="state-title">Memuat daftar meja...</p>
+          <p class="state-desc">Menghubungkan ke server UNO MEJA.</p>
+        </div>
+
+        <div id="rooms-error" class="state-box state-error hidden">
+          <p class="state-title">Koneksi ke server terputus</p>
+          <p class="state-desc">Server sedang tidak merespons. Periksa apakah server lokal atau tunnel masih aktif.</p>
+          <button type="button" class="btn btn-primary btn-compact" id="reconnect-btn">
+            Sambung Ulang
+          </button>
+        </div>
+
+        <div id="rooms-empty" class="state-box hidden">
+          <p class="state-title">Belum ada meja publik yang terbuka</p>
+          <p class="state-desc">Buat meja baru di sebelah kiri lalu bagikan link atau kodenya ke temanmu.</p>
+        </div>
+
+        <ul id="public-rooms-list" class="rooms-list hidden" aria-label="Daftar meja publik"></ul>
+      </aside>
+    </section>
+
+    <section id="view-lobby" class="lobby-layout hidden" aria-labelledby="lobby-heading">
+      <div class="lobby-header-bar">
+        <div>
+          <p class="eyebrow-label">Ruang Tunggu Meja</p>
+          <h2 id="lobby-heading" class="lobby-code-display">
+            Kode: <span id="lobby-room-code" class="mono-code">------</span>
+          </h2>
+        </div>
+
+        <div class="lobby-share-actions">
+          <button type="button" class="btn btn-secondary" id="copy-code-btn">Salin Kode</button>
+          <button type="button" class="btn btn-primary" id="copy-invite-btn">Salin Link Undangan</button>
+          <button type="button" class="btn btn-danger-outline" id="leave-lobby-btn">Keluar Meja</button>
+        </div>
+      </div>
+
+      <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+
+      <div class="lobby-grid">
+        <div class="lobby-main-col">
+          <div class="section-block">
+            <div class="section-head">
+              <h3 class="sub-heading">Pemain di Meja (<span id="lobby-player-count">0</span>/8)</h3>
+              <button type="button" class="btn btn-secondary btn-compact hidden" id="add-bot-btn">
+                + Tambah Bot CPU
+              </button>
+            </div>
+            <ul id="lobby-players-list" class="players-roster"></ul>
+          </div>
+
+          <div class="section-block">
+            <h3 class="sub-heading">Aturan Meja</h3>
+            <div class="settings-list">
+              <label for="lobby-stack-toggle" class="checkbox-label">
+                <input type="checkbox" id="lobby-stack-toggle">
+                <span>Tumpuk kartu +2 di atas +2 dan +4 di atas +4</span>
+              </label>
+              <label for="lobby-public-toggle" class="checkbox-label">
+                <input type="checkbox" id="lobby-public-toggle">
+                <span>Tampilkan meja di Daftar Meja Publik</span>
+              </label>
+            </div>
+            <p class="muted-note" id="lobby-rule-note">Hanya host yang dapat mengubah pengaturan dan memulai permainan.</p>
+
+            <div class="start-action-row">
+              <button type="button" class="btn btn-primary btn-large hidden" id="start-game-btn">
+                Mulai Permainan
+              </button>
+              <p class="muted-note" id="start-hint"></p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lobby-chat-col" aria-labelledby="lobby-chat-heading">
+          <h3 id="lobby-chat-heading" class="sub-heading">Obrolan Meja</h3>
+          <div id="lobby-chat-messages" class="chat-feed" aria-live="polite"></div>
+          <form id="lobby-chat-form" class="chat-form">
+            <label for="lobby-chat-input" class="sr-only">Tulis pesan ke obrolan meja</label>
+            <input
+              type="text"
+              id="lobby-chat-input"
+              class="text-input"
+              maxlength="140"
+              placeholder="Tulis pesan..."
+            >
+            <button type="submit" class="btn btn-dark">Kirim</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-game" class="game-layout hidden" aria-label="Meja permainan UNO">
+      <div class="game-topbar">
+        <div class="game-meta">
+          <span class="meta-chip">Meja <strong id="game-room-code" class="mono-code">------</strong></span>
+          <span class="meta-chip">Ronde <strong id="game-round-num">1</strong></span>
+          <span class="meta-chip" id="game-stack-badge">Aturan Resmi</span>
+        </div>
+        <div class="game-topbar-actions">
+          <button type="button" class="btn btn-secondary btn-compact" id="sort-hand-btn" aria-pressed="false">
+            Urutkan: Asli
+          </button>
+          <button type="button" class="btn btn-secondary btn-compact" id="toggle-game-chat-btn" aria-expanded="false">
+            Obrolan <span id="chat-unread-badge" class="unread-count hidden">0</span>
+          </button>
+          <button type="button" class="btn btn-danger-outline btn-compact" id="leave-game-btn">
+            Keluar
+          </button>
+        </div>
+      </div>
+
+      <div class="turn-strip">
+        <div class="turn-banner" id="turn-banner">
+          <span id="turn-prompt-text">Menunggu giliran...</span>
+        </div>
+        <button type="button" class="btn btn-secondary hidden" id="pass-turn-btn">
+          Lewati Giliran
+        </button>
+      </div>
+
+      <div class="casino-wrap">
+      <div class="casino-table" id="table-stadium">
+        <section class="seats-ring" id="opponents-strip" aria-label="Pemain di sekeliling meja"></section>
+
+        <section class="table-center-stage" aria-label="Area kartu tengah">
+          <div class="orbit-ring" id="orbit-ring" data-direction="1" aria-hidden="true">
+            <svg viewBox="0 0 260 120" width="260" height="120" class="orbit-svg">
+              <path d="M 28 60 A 102 44 0 0 1 232 60" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 8"/>
+              <polygon points="236,60 223,51 225,67" fill="currentColor"/>
+              <path d="M 232 60 A 102 44 0 0 1 28 60" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 8"/>
+              <polygon points="24,60 37,69 35,53" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <div class="arena-piles">
+            <button type="button" class="draw-pile-btn" id="draw-pile-btn">
+              <span class="deck-inner-face">
+                <span class="deck-oval">
+                  <span class="deck-logo">UNO</span>
+                </span>
+                <span class="deck-sub" id="draw-pile-label">Ambil Kartu</span>
+                <span class="deck-count mono-code" id="draw-pile-count">0 kartu</span>
+              </span>
+            </button>
+
+            <div class="discard-pile-stack" id="discard-pile-stack" aria-label="Tumpukan kartu buang">
+              <div id="discard-under-layer" class="discard-under-layer" aria-hidden="true"></div>
+              <div id="top-discard-card" class="top-discard-slot"></div>
+            </div>
+          </div>
+
+          <div class="arena-status-bar">
+            <div class="active-color-pill" id="active-color-panel" data-color="red">
+              <span class="suit-symbol" id="active-color-symbol" aria-hidden="true">●</span>
+              <span class="status-pill-text">Warna: <strong id="active-color-name">Merah</strong></span>
+            </div>
+
+            <div class="direction-pill">
+              <span id="direction-label">Arah: Searah Jarum Jam</span>
+            </div>
+          </div>
+
+          <p class="felt-ticker" id="game-last-action" aria-live="polite"></p>
+        </section>
+
+        <div id="action-splash" class="action-splash hidden" aria-hidden="true"></div>
+      </div>
+
+      <div class="table-front-controls">
+        <div class="my-table-status">
+          <strong>Kamu (<span id="my-hand-count">0</span>)</strong>
+          <span class="hand-note" id="playable-count-note"></span>
+        </div>
+        <button type="button" class="uno-chip-btn" id="call-uno-btn" disabled>
+          <span class="uno-chip-main" id="call-uno-main">UNO!</span>
+          <span class="uno-chip-sub" id="call-uno-sub">Sisa 1</span>
+        </button>
+      </div>
+
+      <div id="my-hand-cards" class="table-hand" role="region" aria-label="Kartu kamu di meja"></div>
+      </div>
+
+      <aside id="game-chat-drawer" class="game-chat-drawer hidden" aria-label="Obrolan meja saat bermain">
+        <div class="drawer-head">
+          <h3 class="sub-heading">Obrolan Meja</h3>
+          <button type="button" class="btn btn-secondary btn-compact" id="close-game-chat-btn">Tutup</button>
+        </div>
+        <div id="game-chat-messages" class="chat-feed" aria-live="polite"></div>
+        <form id="game-chat-form" class="chat-form">
+          <label for="game-chat-input" class="sr-only">Tulis pesan obrolan</label>
+          <input
+            type="text"
+            id="game-chat-input"
+            class="text-input"
+            maxlength="140"
+            placeholder="Tulis pesan..."
+          >
+          <button type="submit" class="btn btn-dark">Kirim</button>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>UNO MEJA</span>
+      <span id="footer-server-status">Siap bermain lokal atau online lewat Cloudflare Tunnel.</span>
+    </div>
+  </footer>
+
+  <dialog id="wild-dialog" class="arcade-dialog" aria-labelledby="wild-dialog-title">
+    <div class="dialog-box">
+      <h2 id="wild-dialog-title" class="panel-heading">Pilih Warna Aktif</h2>
+      <p class="panel-desc">Tentukan warna berikutnya untuk kartu Liar yang kamu mainkan.</p>
+      <div class="wild-color-grid">
+        <button type="button" class="wild-choice-btn" data-choose-color="red">
+          <span aria-hidden="true">●</span> Merah
+        </button>
+        <button type="button" class="wild-choice-btn" data-choose-color="blue">
+          <span aria-hidden="true">◆</span> Biru
+        </button>
+        <button type="button" class="wild-choice-btn" data-choose-color="green">
+          <span aria-hidden="true">▲</span> Hijau
+        </button>
+        <button type="button" class="wild-choice-btn" data-choose-color="yellow">
+          <span aria-hidden="true">■</span> Kuning
+        </button>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" id="wild-cancel-btn">Batal</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="winner-dialog" class="arcade-dialog" aria-labelledby="winner-dialog-title">
+    <div class="dialog-box">
+      <p class="eyebrow-label">Ronde Selesai</p>
+      <h2 id="winner-dialog-title" class="panel-heading">Pemenang Ronde</h2>
+      <p id="winner-points-note" class="panel-desc"></p>
+      <table class="scoreboard-table">
+        <thead>
+          <tr>
+            <th>Pemain</th>
+            <th>Sisa Kartu</th>
+            <th>Total Poin</th>
+          </tr>
+        </thead>
+        <tbody id="scoreboard-body"></tbody>
+      </table>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-primary hidden" id="rematch-btn">Main Ronde Berikutnya</button>
+        <button type="button" class="btn btn-secondary hidden" id="return-lobby-btn">Kembali ke Ruang Tunggu</button>
+        <p class="muted-note hidden" id="wait-host-rematch">Menunggu host memulai ronde berikutnya.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="rules-dialog" class="arcade-dialog" aria-labelledby="rules-dialog-title">
+    <div class="dialog-box">
+      <div class="drawer-head">
+        <h2 id="rules-dialog-title" class="panel-heading">Aturan Main UNO MEJA</h2>
+        <button type="button" class="btn btn-secondary btn-compact" id="rules-close-btn">Tutup</button>
+      </div>
+      <ul class="rules-list">
+        <li>Setiap pemain mendapat 7 kartu di awal ronde. Cocokkan warna, angka, atau simbol dengan kartu atas di tengah meja.</li>
+        <li>Kartu Aksi: <strong>Lewati</strong> melompati pemain berikutnya, <strong>Balik Arah</strong> membalik urutan giliran (saat 2 pemain, Balik Arah berlaku seperti Lewati), <strong>+2</strong> dan <strong>Liar +4</strong> memberi penalti kartu.</li>
+        <li>Jika aturan <strong>Tumpuk +2 / +4</strong> diaktifkan host, pemain bisa menumpuk +2 di atas +2 atau +4 di atas +4.</li>
+        <li>Saat mengambil 1 kartu dari dek dan kartu itu cocok, kamu bisa langsung memainkannya atau tekan <strong>Lewati Giliran</strong>.</li>
+        <li>Tekan tombol <strong>UNO!</strong> saat kartu kamu tersisa tepat 1. Jika lawan lebih cepat menekan tombol yang sama (<strong>Steal UNO</strong>), kamu terkena hukuman +1 kartu.</li>
+        <li>Untuk main online bersama teman di jaringan berbeda, jalankan <code>npm run online</code> di terminal host lalu bagikan link <code>trycloudflare.com</code> yang muncul.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
