@@ -1,7 +1,7 @@
 {
-  "name": "uno-meja",
+  "name": "satu-game",
   "version": "1.0.0",
-  "description": "Game UNO multiplayer berbasis web dengan WebSocket dan dukungan Cloudflare Tunnel",
+  "description": "SATU!!: game kartu multiplayer berbasis web dengan WebSocket dan dukungan Cloudflare Tunnel",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",

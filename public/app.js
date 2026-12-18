@@ -261,7 +261,7 @@
   function createCardBackNode() {
     const wrapper = document.createElement('div');
     wrapper.className = 'uno-card';
-    wrapper.innerHTML = '<div class="deck-inner-face"><span class="deck-oval"><span class="deck-logo">UNO</span></span></div>';
+    wrapper.innerHTML = '<div class="deck-inner-face"><span class="deck-oval"><span class="deck-logo">SATU!!</span></span></div>';
     return wrapper;
   }
 
@@ -415,9 +415,9 @@
     }
 
     if (gameEvent && gameEvent.type === 'uno_called') {
-      triggerActionSplash('UNO!!', 'accent');
+      triggerActionSplash('SATU!!', 'accent');
     } else if (gameEvent && gameEvent.type === 'uno_caught') {
-      triggerActionSplash('STEAL UNO! +1', 'danger');
+      triggerActionSplash('STEAL SATU!! +1', 'danger');
     }
 
     state.prevTopCardId = nextGame.topCard ? nextGame.topCard.id : null;
@@ -878,7 +878,7 @@
       if (p.handCount === 1 && p.saidUno) {
         const unoTag = document.createElement('span');
         unoTag.className = 'seat-tag seat-tag-uno';
-        unoTag.textContent = 'UNO!';
+        unoTag.textContent = 'SATU!!';
         seat.appendChild(unoTag);
       } else if (game.currentTurnPlayerId === p.id) {
         const turnTag = document.createElement('span');
@@ -967,23 +967,23 @@
       el.callUnoBtn.disabled = false;
       el.callUnoBtn.classList.add('is-ready');
       el.callUnoBtn.dataset.unoMode = 'call';
-      el.callUnoMain.textContent = 'UNO!';
+      el.callUnoMain.textContent = 'SATU!!';
       el.callUnoSub.textContent = 'TEKAN!';
     } else if (stealTarget) {
       el.callUnoBtn.disabled = false;
       el.callUnoBtn.classList.add('is-steal');
       el.callUnoBtn.dataset.unoMode = 'steal';
-      el.callUnoMain.textContent = 'STEAL UNO!';
+      el.callUnoMain.textContent = 'STEAL SATU!!';
       el.callUnoSub.textContent = `+1 ${stealTarget.name.slice(0, 10)}`;
     } else if (me && me.handCount === 1 && me.saidUno) {
       el.callUnoBtn.disabled = true;
       el.callUnoBtn.dataset.unoMode = 'none';
-      el.callUnoMain.textContent = 'UNO!';
+      el.callUnoMain.textContent = 'SATU!!';
       el.callUnoSub.textContent = 'Aman';
     } else {
       el.callUnoBtn.disabled = true;
       el.callUnoBtn.dataset.unoMode = 'none';
-      el.callUnoMain.textContent = 'UNO!';
+      el.callUnoMain.textContent = 'SATU!!';
       el.callUnoSub.textContent = 'Sisa 1';
     }
 

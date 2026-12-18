@@ -247,5 +247,5 @@ wss.on('close', () => {
 });
 
 server.listen(PORT, () => {
-  console.log(`UNO MEJA server berjalan di http://localhost:${PORT}`);
+  console.log(`SATU!! server berjalan di http://localhost:${PORT}`);
 });

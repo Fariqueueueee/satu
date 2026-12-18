@@ -370,18 +370,18 @@ function callUno(state, playerId) {
   }
 
   if (player.hand.length !== 1) {
-    return { ok: false, error: 'UNO hanya bisa ditekan saat kartu tersisa tepat 1.' };
+    return { ok: false, error: 'SATU!! hanya bisa ditekan saat kartu tersisa tepat 1.' };
   }
 
   if (player.saidUno) {
-    return { ok: false, error: 'Kamu sudah menekan UNO.' };
+    return { ok: false, error: 'Kamu sudah menekan SATU!!.' };
   }
 
   player.saidUno = true;
   if (state.unoVulnerablePlayerId === player.id) {
     state.unoVulnerablePlayerId = null;
   }
-  state.lastAction = `${player.name} berhasil teriak UNO!`;
+  state.lastAction = `${player.name} berhasil teriak SATU!!`;
   state.actionSeq += 1;
   return { ok: true, event: 'uno_called' };
 }
@@ -392,11 +392,11 @@ function catchUno(state, catcherId) {
   }
 
   if (!state.unoVulnerablePlayerId) {
-    return { ok: false, error: 'Tidak ada pemain yang bisa di-steal UNO.' };
+    return { ok: false, error: 'Tidak ada pemain yang bisa di-steal SATU!!.' };
   }
 
   if (state.unoVulnerablePlayerId === catcherId) {
-    return { ok: false, error: 'Kamu tidak bisa steal UNO milik sendiri.' };
+    return { ok: false, error: 'Kamu tidak bisa steal SATU!! milik sendiri.' };
   }
 
   const catcher = state.players.find((p) => p.id === catcherId);
@@ -409,7 +409,7 @@ function catchUno(state, catcherId) {
   target.hand.push(...penalty);
   target.saidUno = false;
   state.unoVulnerablePlayerId = null;
-  state.lastAction = `${catcher.name} steal UNO milik ${target.name} (+${penalty.length} kartu)!`;
+  state.lastAction = `${catcher.name} steal SATU!! milik ${target.name} (+${penalty.length} kartu)!`;
   state.actionSeq += 1;
   return { ok: true, event: 'uno_caught', targetId: target.id };
 }

@@ -1027,8 +1027,8 @@ html[data-theme='dark'] .casino-table {
 
 .deck-logo {
   font-weight: 900;
-  font-size: 1rem;
-  letter-spacing: 0.05em;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
   color: #F6B800;
   text-shadow: 2px 2px 0 #121210;
 }

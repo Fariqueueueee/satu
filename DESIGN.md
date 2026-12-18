@@ -1,11 +1,11 @@
-# DESIGN.md: UNO MEJA
+# DESIGN.md: SATU!!
 
 Reading this as: real-time multiplayer card game web app for friends playing together online, in a Neo-Brutalist Tactile Arcade Tabletop style, dial ENERGY 3 / RHYTHM 3 / MOTION 3.
 
 ## 1. Brand & Identity
 
-- **Product Name:** UNO MEJA
-- **Wordmark:** Typographic wordmark `UNO MEJA` inside a hard-edged badge block. No assumed custom mascot or unconfirmed logo asset (R-23).
+- **Product Name:** SATU!!
+- **Wordmark:** Typographic wordmark `SATU!!` inside a hard-edged badge block. No assumed custom mascot or unconfirmed logo asset (R-23).
 - **Personality:** Energetic, tactile arcade tabletop. Cards look like real physical UNO playing cards framed in crisp white stock, played onto a deep emerald felt table stadium.
 - **Identity Motif:** Thick `3px` ink borders with `4px 4px 0` solid offset shadows, white-bordered UNO cards with `-22deg` tilted inner ovals and geometric corner suit pips (`●` Merah, `◆` Biru, `▲` Hijau, `■` Kuning, `✦` Liar), plus an Acid Volt turn spotlight.
 

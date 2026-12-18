@@ -40,7 +40,7 @@ function announce() {
   fs.writeFileSync(TUNNEL_FILE, publicUrl, 'utf8');
   console.log('');
   console.log('------------------------------------------------------');
-  console.log('UNO MEJA ONLINE AKTIF');
+  console.log('SATU!! ONLINE AKTIF');
   console.log(`Lokal  : http://localhost:${PORT}`);
   console.log(`Online : ${publicUrl}`);
   console.log('Link ini hanya berlaku selama terminal ini tetap berjalan.');
